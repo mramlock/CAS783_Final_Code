@@ -1,0 +1,9 @@
+// R2: operating point of PHQ-9 >= 10 (Levis et al., BMJ 2019)
+justification clinical {
+	conclusion c is "The model matches the PHQ-9 screening operating point"
+	strategy s   is "R2: recall >= 0.88 and specificity >= 0.85"
+	s supports c
+
+	evidence e1  is "Held-out test predictions of the selected model"
+	e1 supports s
+}

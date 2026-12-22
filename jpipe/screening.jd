@@ -1,0 +1,14 @@
+// Compile (jPipe compiler 4.1):
+//   jpipe process -m screening -i screening.jd -f json -o screening.json
+//   jpipe process -m screening -i screening.jd -f svg  -o screening.svg
+//   jpipe process -m screening -i screening.jd -f python   (prints a skeleton; no -o)
+load "justifications/data_ready.jd"
+load "justifications/performant.jd"
+load "justifications/clinical.jd"
+load "justifications/fair_sex.jd"
+load "justifications/fair_race.jd"
+
+justification screening is assemble(data_ready, performant, clinical, fair_sex, fair_race) {
+	conclusionLabel: "The depression-screening model meets its pre-stated requirements"
+	strategyLabel: "Data, performance, clinical and fairness requirements all hold"
+}

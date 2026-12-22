@@ -1,0 +1,39 @@
+{
+  "_note": "Acceptance thresholds for the jPipe justification. Written down on 2026-12-13 (Toronto) AFTER the exploratory baseline (all-negative) had been inspected on the validation set, but BEFORE any mitigation experiment, cross-validation run or test-set evaluation. Every threshold comes from an external source or from a logical floor, not from our own results. They must not be edited after experiment.py has run.",
+  "R1_better_than_chance": {
+    "statement": "The model ranks/detects positive screens better than chance",
+    "metric": "balanced_accuracy 95% bootstrap CI lower bound",
+    "operator": ">",
+    "threshold": 0.5,
+    "source": "Logical floor: balanced accuracy of 0.5 is what a constant or random classifier obtains, whatever the class imbalance. Accuracy is deliberately not used because the majority-class model already reaches ~0.91."
+  },
+  "R2_screening_operating_point": {
+    "statement": "The model matches the operating point of the instrument it would stand in for (PHQ-9 >= 10)",
+    "metric": "recall and specificity",
+    "recall_min": 0.88,
+    "specificity_min": 0.85,
+    "source": "Levis, Benedetti & Thombs (2019), BMJ 365:l1476: pooled sensitivity 0.88 and specificity 0.85 of PHQ-9 >= 10 against semi-structured diagnostic interviews. This is a clinical benchmark for a screening tool, independent of our data."
+  },
+  "R3_equal_opportunity_sex": {
+    "statement": "True positive rates are similar for males and females",
+    "metric": "eod_sex",
+    "operator": "<=",
+    "threshold": 0.1,
+    "source": "Conventional fairness tolerance of +/-0.1 for difference metrics used by AI Fairness 360 (Bellamy et al., 2018). A community convention, NOT a clinically derived bound: this is a known limitation."
+  },
+  "R4_equal_opportunity_race": {
+    "statement": "True positive rates are similar across race/ethnicity groups",
+    "metric": "eod_race",
+    "operator": "<=",
+    "threshold": 0.1,
+    "source": "Same convention as R3 (Bellamy et al., 2018)."
+  },
+  "selection_rule": "Choose the configuration with the highest cross-validated balanced accuracy among those whose cross-validated EOD (sex and race) are both <= 0.1; if none qualifies, the highest cross-validated balanced accuracy overall. Selection uses 5-fold CV on the training set only. The validation set is used once to confirm; the test set is used once at the end.",
+  "selection_rule_amendment": {
+    "date": "2026-12-13 (Toronto), same evening",
+    "what": "Added a precondition: a configuration is only eligible if its cross-validated balanced accuracy is above 0.5 (i.e. it satisfies the logic of R1 on CV). Then the original rule applies.",
+    "why": "The original rule selected A_baseline, because a model that predicts no positives has TPR = 0 in every group and therefore EOD = 0. That passes the fairness filter vacuously. This is disclosed as a finding, not hidden.",
+    "honesty_note": "The amendment was made after the first run had printed validation and test numbers. The amended selection is computed from cross-validation numbers only (which did not change), and no threshold value in R1-R4 was changed."
+  },
+  "feature_set_note": "The extended predictor list (common.py, HEALTH) was written down on 2026-12-13 before any model was trained on it; R1-R4 and the selection rule were not changed for it. Excluded on purpose as near-restatements of the outcome: PHQ items, SLQ050 (doctor told trouble sleeping), HUQ090 (mental health professional), antidepressant use."
+}

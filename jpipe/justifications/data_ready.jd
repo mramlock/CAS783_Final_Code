@@ -1,0 +1,11 @@
+// Data preparation: the evaluation data is built as specified
+justification data_ready {
+	conclusion c is "The NHANES 2017-2018 data supports the evaluation"
+	strategy s   is "Labels, cohort and splits match the protocol"
+	s supports c
+
+	evidence e1  is "Adult PHQ-9 cohort: complete answers, label = score >= 10"
+	e1 supports s
+	evidence e2  is "Stratified 60/20/20 split without PHQ items as features"
+	e2 supports s
+}

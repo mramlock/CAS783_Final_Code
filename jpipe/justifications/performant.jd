@@ -1,0 +1,9 @@
+// R1: better than chance (logical floor; accuracy is not used)
+justification performant {
+	conclusion c is "The model detects positive screens better than chance"
+	strategy s   is "R1: balanced accuracy 95% CI lower bound > 0.5"
+	s supports c
+
+	evidence e1  is "Held-out test predictions of the selected model"
+	e1 supports s
+}

@@ -1,0 +1,11 @@
+// R4: equal opportunity by race/ethnicity (AIF360 convention, +/- 0.1)
+justification fair_race {
+	conclusion c is "True positive rates are similar across race/ethnicity groups"
+	strategy s   is "R4: EOD by race/ethnicity <= 0.1"
+	s supports c
+
+	evidence e1  is "Held-out test predictions of the selected model"
+	e1 supports s
+	evidence e2  is "Positive cases counted in every race/ethnicity group"
+	e2 supports s
+}

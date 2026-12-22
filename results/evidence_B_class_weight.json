@@ -1,0 +1,128 @@
+{
+  "configuration": "B_class_weight",
+  "split": "test",
+  "data": {
+    "participants": 5068,
+    "positives": 459,
+    "train": 3040,
+    "validation": 1014,
+    "test": 1014,
+    "positives_train": 275,
+    "positives_validation": 92,
+    "positives_test": 92,
+    "leaked_features": [],
+    "test_positive_rate": 0.09072978303747535,
+    "train_positive_rate": 0.09046052631578948
+  },
+  "metrics": {
+    "n": 1014,
+    "accuracy": 0.6765285996055227,
+    "recall": 0.6195652173913043,
+    "specificity": 0.6822125813449024,
+    "precision": 0.16285714285714287,
+    "f1": 0.2579185520361991,
+    "balanced_accuracy": 0.6508888993681033,
+    "roc_auc": 0.7163656512307838,
+    "fn": 35,
+    "fnr": 0.3804347826086957,
+    "eod_sex": 0.07849462365591398,
+    "eod_race": 0.8
+  },
+  "balanced_accuracy_ci_low": 0.5973082612136417,
+  "tpr_by_sex": {
+    "Male": {
+      "n": 502,
+      "positives": 30,
+      "tpr": 0.5666666666666667
+    },
+    "Female": {
+      "n": 512,
+      "positives": 62,
+      "tpr": 0.6451612903225806
+    }
+  },
+  "tpr_by_race": {
+    "Mexican American": {
+      "n": 142,
+      "positives": 16,
+      "tpr": 0.5625
+    },
+    "Other Hispanic": {
+      "n": 102,
+      "positives": 8,
+      "tpr": 0.5
+    },
+    "Non-Hispanic White": {
+      "n": 332,
+      "positives": 36,
+      "tpr": 0.6944444444444444
+    },
+    "Non-Hispanic Black": {
+      "n": 249,
+      "positives": 19,
+      "tpr": 0.5263157894736842
+    },
+    "Non-Hispanic Asian": {
+      "n": 139,
+      "positives": 5,
+      "tpr": 0.2
+    },
+    "Other / Multiracial": {
+      "n": 50,
+      "positives": 8,
+      "tpr": 1.0
+    }
+  },
+  "auc_by_sex": {
+    "Male": {
+      "n": 502,
+      "positives": 30,
+      "negatives": 472,
+      "auc": 0.7501412429378531
+    },
+    "Female": {
+      "n": 512,
+      "positives": 62,
+      "negatives": 450,
+      "auc": 0.6885304659498208
+    }
+  },
+  "auc_by_race": {
+    "Mexican American": {
+      "n": 142,
+      "positives": 16,
+      "negatives": 126,
+      "auc": 0.6607142857142857
+    },
+    "Other Hispanic": {
+      "n": 102,
+      "positives": 8,
+      "negatives": 94,
+      "auc": 0.6276595744680851
+    },
+    "Non-Hispanic White": {
+      "n": 332,
+      "positives": 36,
+      "negatives": 296,
+      "auc": 0.7347972972972973
+    },
+    "Non-Hispanic Black": {
+      "n": 249,
+      "positives": 19,
+      "negatives": 230,
+      "auc": 0.6780320366132723
+    },
+    "Non-Hispanic Asian": {
+      "n": 139,
+      "positives": 5,
+      "negatives": 134,
+      "auc": 0.5895522388059702
+    },
+    "Other / Multiracial": {
+      "n": 50,
+      "positives": 8,
+      "negatives": 42,
+      "auc": 0.880952380952381
+    }
+  }
+}

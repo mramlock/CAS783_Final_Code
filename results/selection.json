@@ -1,0 +1,20 @@
+{
+  "selected": "E_group_threshold",
+  "eligible_by_cv_fairness": [
+    "A_baseline",
+    "E_group_threshold"
+  ],
+  "original_rule_eligible": [
+    "A_baseline",
+    "E_group_threshold"
+  ],
+  "cv_balanced_accuracy": {
+    "A_baseline": 0.5178300180831826,
+    "B_class_weight": 0.6668255794838074,
+    "C_reweighing": 0.6586585566332401,
+    "D_threshold": 0.6495249054742726,
+    "E_group_threshold": 0.6410554002959066
+  },
+  "rule": "Choose the configuration with the highest cross-validated balanced accuracy among those whose cross-validated EOD (sex and race) are both <= 0.1; if none qualifies, the highest cross-validated balanced accuracy overall. Selection uses 5-fold CV on the training set only. The validation set is used once to confirm; the test set is used once at the end.",
+  "amendment": "Added a precondition: a configuration is only eligible if its cross-validated balanced accuracy is above 0.5 (i.e. it satisfies the logic of R1 on CV). Then the original rule applies."
+}

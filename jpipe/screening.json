@@ -1,0 +1,267 @@
+{
+  "elements": [
+    {
+      "id": "screening:assembleConclusion",
+      "label": "The depression-screening model meets its pre-stated requirements",
+      "type": "conclusion"
+    },
+    {
+      "origins": [{
+        "model": "data_ready",
+        "id": "data_ready:c",
+        "type": "conclusion"
+      }],
+      "id": "screening:data_ready:c",
+      "label": "The NHANES 2017-2018 data supports the evaluation",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "data_ready",
+        "id": "data_ready:s",
+        "type": "strategy"
+      }],
+      "id": "screening:data_ready:s",
+      "label": "Labels, cohort and splits match the protocol",
+      "type": "strategy"
+    },
+    {
+      "origins": [{
+        "model": "data_ready",
+        "id": "data_ready:e1",
+        "type": "evidence"
+      }],
+      "id": "screening:data_ready:e1",
+      "label": "Adult PHQ-9 cohort: complete answers, label = score >= 10",
+      "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "data_ready",
+        "id": "data_ready:e2",
+        "type": "evidence"
+      }],
+      "id": "screening:data_ready:e2",
+      "label": "Stratified 60/20/20 split without PHQ items as features",
+      "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "performant",
+        "id": "performant:c",
+        "type": "conclusion"
+      }],
+      "id": "screening:performant:c",
+      "label": "The model detects positive screens better than chance",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "performant",
+        "id": "performant:s",
+        "type": "strategy"
+      }],
+      "id": "screening:performant:s",
+      "label": "R1: balanced accuracy 95% CI lower bound > 0.5",
+      "type": "strategy"
+    },
+    {
+      "aliases": [
+        "screening:performant:e1",
+        "screening:clinical:e1",
+        "screening:fair_sex:e1",
+        "screening:fair_race:e1"
+      ],
+      "origins": [
+        {
+          "model": "performant",
+          "id": "performant:e1",
+          "type": "evidence"
+        },
+        {
+          "model": "clinical",
+          "id": "clinical:e1",
+          "type": "evidence"
+        },
+        {
+          "model": "fair_sex",
+          "id": "fair_sex:e1",
+          "type": "evidence"
+        },
+        {
+          "model": "fair_race",
+          "id": "fair_race:e1",
+          "type": "evidence"
+        }
+      ],
+      "id": "screening:unified_0",
+      "label": "Held-out test predictions of the selected model",
+      "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "clinical",
+        "id": "clinical:c",
+        "type": "conclusion"
+      }],
+      "id": "screening:clinical:c",
+      "label": "The model matches the PHQ-9 screening operating point",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "clinical",
+        "id": "clinical:s",
+        "type": "strategy"
+      }],
+      "id": "screening:clinical:s",
+      "label": "R2: recall >= 0.88 and specificity >= 0.85",
+      "type": "strategy"
+    },
+    {
+      "origins": [{
+        "model": "fair_sex",
+        "id": "fair_sex:c",
+        "type": "conclusion"
+      }],
+      "id": "screening:fair_sex:c",
+      "label": "True positive rates are similar for males and females",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "fair_sex",
+        "id": "fair_sex:s",
+        "type": "strategy"
+      }],
+      "id": "screening:fair_sex:s",
+      "label": "R3: EOD by sex <= 0.1",
+      "type": "strategy"
+    },
+    {
+      "origins": [{
+        "model": "fair_sex",
+        "id": "fair_sex:e2",
+        "type": "evidence"
+      }],
+      "id": "screening:fair_sex:e2",
+      "label": "Positive cases counted in every sex group",
+      "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "fair_race",
+        "id": "fair_race:c",
+        "type": "conclusion"
+      }],
+      "id": "screening:fair_race:c",
+      "label": "True positive rates are similar across race/ethnicity groups",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "fair_race",
+        "id": "fair_race:s",
+        "type": "strategy"
+      }],
+      "id": "screening:fair_race:s",
+      "label": "R4: EOD by race/ethnicity <= 0.1",
+      "type": "strategy"
+    },
+    {
+      "origins": [{
+        "model": "fair_race",
+        "id": "fair_race:e2",
+        "type": "evidence"
+      }],
+      "id": "screening:fair_race:e2",
+      "label": "Positive cases counted in every race/ethnicity group",
+      "type": "evidence"
+    },
+    {
+      "id": "screening:assembleStrategy",
+      "label": "Data, performance, clinical and fairness requirements all hold",
+      "type": "strategy"
+    }
+  ],
+  "name": "screening",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "screening:assembleStrategy",
+      "target": "screening:assembleConclusion"
+    },
+    {
+      "source": "screening:data_ready:s",
+      "target": "screening:data_ready:c"
+    },
+    {
+      "source": "screening:performant:s",
+      "target": "screening:performant:c"
+    },
+    {
+      "source": "screening:clinical:s",
+      "target": "screening:clinical:c"
+    },
+    {
+      "source": "screening:fair_sex:s",
+      "target": "screening:fair_sex:c"
+    },
+    {
+      "source": "screening:fair_race:s",
+      "target": "screening:fair_race:c"
+    },
+    {
+      "source": "screening:data_ready:e2",
+      "target": "screening:data_ready:s"
+    },
+    {
+      "source": "screening:data_ready:e1",
+      "target": "screening:data_ready:s"
+    },
+    {
+      "source": "screening:unified_0",
+      "target": "screening:performant:s"
+    },
+    {
+      "source": "screening:unified_0",
+      "target": "screening:clinical:s"
+    },
+    {
+      "source": "screening:fair_sex:e2",
+      "target": "screening:fair_sex:s"
+    },
+    {
+      "source": "screening:unified_0",
+      "target": "screening:fair_sex:s"
+    },
+    {
+      "source": "screening:fair_race:e2",
+      "target": "screening:fair_race:s"
+    },
+    {
+      "source": "screening:unified_0",
+      "target": "screening:fair_race:s"
+    },
+    {
+      "source": "screening:data_ready:c",
+      "target": "screening:assembleStrategy"
+    },
+    {
+      "source": "screening:performant:c",
+      "target": "screening:assembleStrategy"
+    },
+    {
+      "source": "screening:clinical:c",
+      "target": "screening:assembleStrategy"
+    },
+    {
+      "source": "screening:fair_sex:c",
+      "target": "screening:assembleStrategy"
+    },
+    {
+      "source": "screening:fair_race:c",
+      "target": "screening:assembleStrategy"
+    }
+  ]
+}

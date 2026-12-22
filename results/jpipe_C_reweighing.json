@@ -1,0 +1,812 @@
+{
+  "schema_version": "3.0",
+  "justification": "screening",
+  "verdict": "fail",
+  "strict": false,
+  "summary": {
+    "elements": 17,
+    "pass": 11,
+    "fail": 2,
+    "skip": 4,
+    "not_run": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "elements": [
+    {
+      "id": "screening:data_ready:e1",
+      "label": "Adult PHQ-9 cohort: complete answers, label = score >= 10",
+      "kind": "evidence",
+      "aliases": [],
+      "supports": [
+        "screening:data_ready:s"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.adult_phq_9_cohort_complete_answers_label_score_10",
+      "bound_by": [
+        "data_ready:e1"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [
+        "steps/evidence.json"
+      ],
+      "sources": [
+        "steps/evidence.json#/data/participants",
+        "steps/evidence.json#/data/positives"
+      ],
+      "consumes": [],
+      "inputs": {},
+      "produces": [
+        "cohort"
+      ],
+      "produced": {
+        "cohort": {
+          "value": {
+            "participants": 5068,
+            "positives": 459
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/data/participants",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": 5068
+          }
+        },
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/data/positives",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": 459
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "id": "screening:data_ready:e2",
+      "label": "Stratified 60/20/20 split without PHQ items as features",
+      "kind": "evidence",
+      "aliases": [],
+      "supports": [
+        "screening:data_ready:s"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.stratified_60_20_20_split_without_phq_items_as_features",
+      "bound_by": [
+        "data_ready:e2"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [
+        "steps/evidence.json"
+      ],
+      "sources": [
+        "steps/evidence.json#/data"
+      ],
+      "consumes": [],
+      "inputs": {},
+      "produces": [
+        "split"
+      ],
+      "produced": {
+        "split": {
+          "value": {
+            "participants": 5068,
+            "positives": 459,
+            "train": 3040,
+            "validation": 1014,
+            "test": 1014,
+            "positives_train": 275,
+            "positives_validation": 92,
+            "positives_test": 92,
+            "leaked_features": [],
+            "test_positive_rate": 0.09072978303747535,
+            "train_positive_rate": 0.09046052631578948
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/data",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": {
+              "participants": 5068,
+              "positives": 459,
+              "train": 3040,
+              "validation": 1014,
+              "test": 1014,
+              "positives_train": 275,
+              "positives_validation": 92,
+              "positives_test": 92,
+              "leaked_features": [],
+              "test_positive_rate": 0.09072978303747535,
+              "train_positive_rate": 0.09046052631578948
+            }
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "id": "screening:data_ready:s",
+      "label": "Labels, cohort and splits match the protocol",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:data_ready:c"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.labels_cohort_and_splits_match_the_protocol",
+      "bound_by": [
+        "data_ready:s"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [
+        "cohort",
+        "split"
+      ],
+      "inputs": {
+        "cohort": {
+          "variable": "cohort",
+          "produced_by": "screening:data_ready:e1"
+        },
+        "split": {
+          "variable": "split",
+          "produced_by": "screening:data_ready:e2"
+        }
+      },
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:data_ready:c",
+      "label": "The NHANES 2017-2018 data supports the evaluation",
+      "kind": "sub-conclusion",
+      "aliases": [],
+      "supports": [
+        "screening:assembleStrategy"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:unified_0",
+      "label": "Held-out test predictions of the selected model",
+      "kind": "evidence",
+      "aliases": [
+        "screening:performant:e1",
+        "screening:clinical:e1",
+        "screening:fair_sex:e1",
+        "screening:fair_race:e1"
+      ],
+      "supports": [
+        "screening:performant:s",
+        "screening:clinical:s",
+        "screening:fair_sex:s",
+        "screening:fair_race:s"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.held_out_test_predictions_of_the_selected_model",
+      "bound_by": [
+        "performant:e1",
+        "clinical:e1",
+        "fair_sex:e1",
+        "fair_race:e1"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [
+        "steps/evidence.json"
+      ],
+      "sources": [
+        "steps/evidence.json#/split",
+        "steps/evidence.json#/metrics",
+        "steps/evidence.json#/balanced_accuracy_ci_low"
+      ],
+      "consumes": [],
+      "inputs": {},
+      "produces": [
+        "metrics"
+      ],
+      "produced": {
+        "metrics": {
+          "value": {
+            "n": 1014,
+            "accuracy": 0.6883629191321499,
+            "recall": 0.5652173913043478,
+            "specificity": 0.7006507592190889,
+            "precision": 0.15853658536585366,
+            "f1": 0.2476190476190476,
+            "balanced_accuracy": 0.6329340752617183,
+            "roc_auc": 0.7024662831274168,
+            "fn": 40,
+            "fnr": 0.43478260869565216,
+            "eod_sex": 0.047311827956989294,
+            "eod_race": 0.675,
+            "balanced_accuracy_ci_low": 0.5785632915034249
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/split",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": "test"
+          }
+        },
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/metrics",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": {
+              "n": 1014,
+              "accuracy": 0.6883629191321499,
+              "recall": 0.5652173913043478,
+              "specificity": 0.7006507592190889,
+              "precision": 0.15853658536585366,
+              "f1": 0.2476190476190476,
+              "balanced_accuracy": 0.6329340752617183,
+              "roc_auc": 0.7024662831274168,
+              "fn": 40,
+              "fnr": 0.43478260869565216,
+              "eod_sex": 0.047311827956989294,
+              "eod_race": 0.675
+            }
+          }
+        },
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/balanced_accuracy_ci_low",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": 0.5785632915034249
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "id": "screening:performant:s",
+      "label": "R1: balanced accuracy 95% CI lower bound > 0.5",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:performant:c"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.r1_balanced_accuracy_95_ci_lower_bound_0_5",
+      "bound_by": [
+        "performant:s"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [
+        "metrics"
+      ],
+      "inputs": {
+        "metrics": {
+          "variable": "metrics",
+          "produced_by": "screening:unified_0"
+        }
+      },
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:performant:c",
+      "label": "The model detects positive screens better than chance",
+      "kind": "sub-conclusion",
+      "aliases": [],
+      "supports": [
+        "screening:assembleStrategy"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:clinical:s",
+      "label": "R2: recall >= 0.88 and specificity >= 0.85",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:clinical:c"
+      ],
+      "status": "fail",
+      "reason": "recall 0.565 (needs >= 0.88) and specificity 0.701 (needs >= 0.85): below the PHQ-9 >= 10 operating point",
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.r2_recall_0_88_and_specificity_0_85",
+      "bound_by": [
+        "clinical:s"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [
+        "metrics"
+      ],
+      "inputs": {
+        "metrics": {
+          "variable": "metrics",
+          "produced_by": "screening:unified_0"
+        }
+      },
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:clinical:c",
+      "label": "The model matches the PHQ-9 screening operating point",
+      "kind": "sub-conclusion",
+      "aliases": [],
+      "supports": [
+        "screening:assembleStrategy"
+      ],
+      "status": "skip",
+      "reason": "not run: screening:clinical:s did not pass",
+      "blocked_by": [
+        "screening:clinical:s"
+      ],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_sex:e2",
+      "label": "Positive cases counted in every sex group",
+      "kind": "evidence",
+      "aliases": [],
+      "supports": [
+        "screening:fair_sex:s"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.positive_cases_counted_in_every_sex_group",
+      "bound_by": [
+        "fair_sex:e2"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [
+        "steps/evidence.json"
+      ],
+      "sources": [
+        "steps/evidence.json#/tpr_by_sex"
+      ],
+      "consumes": [],
+      "inputs": {},
+      "produces": [
+        "sex_groups"
+      ],
+      "produced": {
+        "sex_groups": {
+          "value": {
+            "Male": {
+              "n": 502,
+              "positives": 30,
+              "tpr": 0.5333333333333333
+            },
+            "Female": {
+              "n": 512,
+              "positives": 62,
+              "tpr": 0.5806451612903226
+            }
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/tpr_by_sex",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": {
+              "Male": {
+                "n": 502,
+                "positives": 30,
+                "tpr": 0.5333333333333333
+              },
+              "Female": {
+                "n": 512,
+                "positives": 62,
+                "tpr": 0.5806451612903226
+              }
+            }
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_sex:s",
+      "label": "R3: EOD by sex <= 0.1",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:fair_sex:c"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.r3_eod_by_sex_0_1",
+      "bound_by": [
+        "fair_sex:s"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [
+        "metrics",
+        "sex_groups"
+      ],
+      "inputs": {
+        "metrics": {
+          "variable": "metrics",
+          "produced_by": "screening:unified_0"
+        },
+        "sex_groups": {
+          "variable": "sex_groups",
+          "produced_by": "screening:fair_sex:e2"
+        }
+      },
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_sex:c",
+      "label": "True positive rates are similar for males and females",
+      "kind": "sub-conclusion",
+      "aliases": [],
+      "supports": [
+        "screening:assembleStrategy"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_race:e2",
+      "label": "Positive cases counted in every race/ethnicity group",
+      "kind": "evidence",
+      "aliases": [],
+      "supports": [
+        "screening:fair_race:s"
+      ],
+      "status": "pass",
+      "reason": null,
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.positive_cases_counted_in_every_race_ethnicity_group",
+      "bound_by": [
+        "fair_race:e2"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [
+        "steps/evidence.json"
+      ],
+      "sources": [
+        "steps/evidence.json#/tpr_by_race"
+      ],
+      "consumes": [],
+      "inputs": {},
+      "produces": [
+        "race_groups"
+      ],
+      "produced": {
+        "race_groups": {
+          "value": {
+            "Mexican American": {
+              "n": 142,
+              "positives": 16,
+              "tpr": 0.5625
+            },
+            "Other Hispanic": {
+              "n": 102,
+              "positives": 8,
+              "tpr": 0.375
+            },
+            "Non-Hispanic White": {
+              "n": 332,
+              "positives": 36,
+              "tpr": 0.6111111111111112
+            },
+            "Non-Hispanic Black": {
+              "n": 249,
+              "positives": 19,
+              "tpr": 0.5263157894736842
+            },
+            "Non-Hispanic Asian": {
+              "n": 139,
+              "positives": 5,
+              "tpr": 0.2
+            },
+            "Other / Multiracial": {
+              "n": 50,
+              "positives": 8,
+              "tpr": 0.875
+            }
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "steps/evidence.json",
+          "declared": "steps/evidence.json#/tpr_by_race",
+          "reachable": true,
+          "sha256": "c105a923316c1187ca91568838ee62aeef049f42293a366082266f7e7540d4bc",
+          "size": 2676,
+          "value": {
+            "value": {
+              "Mexican American": {
+                "n": 142,
+                "positives": 16,
+                "tpr": 0.5625
+              },
+              "Other Hispanic": {
+                "n": 102,
+                "positives": 8,
+                "tpr": 0.375
+              },
+              "Non-Hispanic White": {
+                "n": 332,
+                "positives": 36,
+                "tpr": 0.6111111111111112
+              },
+              "Non-Hispanic Black": {
+                "n": 249,
+                "positives": 19,
+                "tpr": 0.5263157894736842
+              },
+              "Non-Hispanic Asian": {
+                "n": 139,
+                "positives": 5,
+                "tpr": 0.2
+              },
+              "Other / Multiracial": {
+                "n": 50,
+                "positives": 8,
+                "tpr": 0.875
+              }
+            }
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_race:s",
+      "label": "R4: EOD by race/ethnicity <= 0.1",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:fair_race:c"
+      ],
+      "status": "fail",
+      "reason": "EOD by race/ethnicity is 0.675 > 0.1. Mexican American: TPR=0.56 (positives=16), Other Hispanic: TPR=0.38 (positives=8), Non-Hispanic White: TPR=0.61 (positives=36), Non-Hispanic Black: TPR=0.53 (positives=19), Non-Hispanic Asian: TPR=0.20 (positives=5), Other / Multiracial: TPR=0.88 (positives=8)",
+      "blocked_by": [],
+      "ran": true,
+      "reused": false,
+      "bound_to": "steps.r4_eod_by_race_ethnicity_0_1",
+      "bound_by": [
+        "fair_race:s"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [
+        "metrics",
+        "race_groups"
+      ],
+      "inputs": {
+        "metrics": {
+          "variable": "metrics",
+          "produced_by": "screening:unified_0"
+        },
+        "race_groups": {
+          "variable": "race_groups",
+          "produced_by": "screening:fair_race:e2"
+        }
+      },
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:fair_race:c",
+      "label": "True positive rates are similar across race/ethnicity groups",
+      "kind": "sub-conclusion",
+      "aliases": [],
+      "supports": [
+        "screening:assembleStrategy"
+      ],
+      "status": "skip",
+      "reason": "not run: screening:fair_race:s did not pass",
+      "blocked_by": [
+        "screening:fair_race:s"
+      ],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:assembleStrategy",
+      "label": "Data, performance, clinical and fairness requirements all hold",
+      "kind": "strategy",
+      "aliases": [],
+      "supports": [
+        "screening:assembleConclusion"
+      ],
+      "status": "skip",
+      "reason": "not run: screening:clinical:s, screening:fair_race:s did not pass",
+      "blocked_by": [
+        "screening:clinical:s",
+        "screening:fair_race:s"
+      ],
+      "ran": false,
+      "reused": false,
+      "bound_to": "steps.data_performance_clinical_and_fairness_requirements_all_hold",
+      "bound_by": [
+        "screening:assembleStrategy"
+      ],
+      "library_sha256": "ba805e12f338391e78da789025561af4f21dc314858b9731e02eb97fbf032c9e",
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    },
+    {
+      "id": "screening:assembleConclusion",
+      "label": "The depression-screening model meets its pre-stated requirements",
+      "kind": "conclusion",
+      "aliases": [],
+      "supports": [],
+      "status": "skip",
+      "reason": "not run: screening:clinical:s, screening:fair_race:s did not pass",
+      "blocked_by": [
+        "screening:clinical:s",
+        "screening:fair_race:s"
+      ],
+      "ran": false,
+      "reused": false,
+      "bound_to": null,
+      "bound_by": [],
+      "library_sha256": null,
+      "observes": [],
+      "sources": [],
+      "consumes": [],
+      "inputs": {},
+      "produces": [],
+      "produced": {},
+      "artifacts": [],
+      "observations": []
+    }
+  ],
+  "diagnostics": [],
+  "diagram": "results/jpipe_C_reweighing.png",
+  "selection": null
+}
